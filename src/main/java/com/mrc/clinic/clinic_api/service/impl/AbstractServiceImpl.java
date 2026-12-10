@@ -307,4 +307,25 @@ public class AbstractServiceImpl {
     public void jsonFormatado(Object dto) {
         System.out.println(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(dto));
     }
+
+    public Agendamento to(AgendamentoDTO dto) {
+        Agendamento obj = new Agendamento();
+        BeanUtils.copyProperties(dto, obj);
+
+        if (dto.getPaciente() != null) {
+            Paciente paciente = new Paciente();
+            BeanUtils.copyProperties(dto.getPaciente(), paciente);
+            obj.setPaciente(paciente);
+        }
+
+        return obj;
+    }
+
+    public AgendamentoDTO to(Agendamento obj) {
+        AgendamentoDTO dto = new AgendamentoDTO();
+        dto.setId(obj.getId());
+        dto.setFormaPagamento(obj.getFormaPagamento());
+
+        return dto;
+    }
 }
