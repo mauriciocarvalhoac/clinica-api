@@ -40,12 +40,14 @@ public class PacienteDTO implements Serializable {
     @Size(max = 1, message = "O valor maximo do campo Telefone é 1 caracteres.")
     private String genero;
     private String paisOrigem;
+
+    public LocalDate validadeCarteirinha;
+    @Size(max = 15, message = "O valor máximo do campo Número da Carteirinha é de 15 caracteres.")
+    public String numeroCarteirinha;
+    private ConvenioDTO convenio;
+    private PlanoDTO plano;
+
     @Embedded
     private EnderecoDTO endereco;
 
-    public EnderecoDTO getEndereco() {
-        if (endereco == null)
-            endereco = new EnderecoDTO();
-        return endereco;
-    }
 }

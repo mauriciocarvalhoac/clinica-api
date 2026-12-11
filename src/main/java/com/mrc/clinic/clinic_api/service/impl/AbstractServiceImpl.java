@@ -16,6 +16,54 @@ public class AbstractServiceImpl {
     @Autowired
     private ObjectMapper objectMapper; // O Spring já fornece essa instância automaticamente
 
+    public Paciente to(PacienteDTO dto) {
+        Paciente obj = new Paciente();
+        BeanUtils.copyProperties(dto, obj);
+
+        if (dto.getEndereco() != null) {
+            Endereco endereco = new Endereco();
+            BeanUtils.copyProperties(dto.getEndereco(), endereco);
+            obj.setEndereco(endereco);
+        }
+
+        if (dto.getConvenio() != null) {
+            Convenio convenio = new Convenio();
+            BeanUtils.copyProperties(dto.getConvenio(), convenio);
+            obj.setConvenio(convenio);
+        }
+
+        if (dto.getPlano() != null) {
+            Plano plano = new Plano();
+            BeanUtils.copyProperties(dto.getPlano(), plano);
+            obj.setPlano(plano);
+        }
+        return obj;
+    }
+
+    public PacienteDTO to(Paciente obj) {
+        PacienteDTO dto = new PacienteDTO();
+        BeanUtils.copyProperties(obj, dto);
+
+        if (obj.getEndereco() != null) {
+            EnderecoDTO enderecoDTO = new EnderecoDTO();
+            BeanUtils.copyProperties(obj.getEndereco(), enderecoDTO);
+            dto.setEndereco(enderecoDTO);
+        }
+
+        if (obj.getConvenio() != null) {
+            ConvenioDTO convenioDTO = new ConvenioDTO();
+            BeanUtils.copyProperties(obj.getConvenio(), convenioDTO);
+            dto.setConvenio(convenioDTO);
+        }
+        if (obj.getPlano() != null) {
+            PlanoDTO planoDTO = new PlanoDTO();
+            BeanUtils.copyProperties(obj.getPlano(), planoDTO);
+            dto.setPlano(planoDTO);
+        }
+
+        return dto;
+    }
+
     public void to(AgendaDTO dto, Agenda agenda, HashSet convenios) {
         BeanUtils.copyProperties(dto, agenda);
 

@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @Embeddable
 public class Endereco {
-    @Column(length = 8)
+    @Column(length = 10)
     private String cep;
     @Column(length = 100)
     private String logradouro;
@@ -21,5 +21,7 @@ public class Endereco {
     private String cidade;
     @Column(length = 2)
     private String estado;
+    @Column(length = 30)
+    private String complemento;
 
 }

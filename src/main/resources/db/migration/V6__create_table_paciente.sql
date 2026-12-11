@@ -9,10 +9,22 @@ CREATE TABLE tb_paciente (
     pais_origem varchar(3),
     genero varchar(1),
     data_nascimento date,
+
+    validade_carteirinha date,
+    numero_carteirinha varchar(15),
+
     cep varchar(10),
     logradouro varchar(100),
     numero varchar(10),
     bairro varchar(100),
     cidade varchar(100),
     estado varchar(2)
+    complemento varchar(30),
+    created_at timestamp default current_timestamp,
+    updated_at timestamp default current_timestamp,
+
 );
+
+ALTER TABLE tb_paciente ADD COLUMN convenio_id bigint;
+ALTER TABLE tb_paciente ADD FOREIGN KEY (convenio_id) references tb_convenio(id);
+ALTER TABLE tb_paciente ADD COLUMN plano_id bigint, ADD FOREIGN KEY (plano_id) REFERENCES tb_plano(id);

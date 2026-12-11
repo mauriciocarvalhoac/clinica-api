@@ -18,7 +18,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
-public class PacienteServiceImpl implements PacienteService {
+public class PacienteServiceImpl extends AbstractServiceImpl implements PacienteService {
 
     @Autowired
     private PacienteRepository repository;
@@ -86,48 +86,6 @@ public class PacienteServiceImpl implements PacienteService {
 
         Example<Paciente> example = Example.of(obj, matcher);
         return repository.findAll(example).stream().map(this::to).collect(Collectors.toList());
-    }
-
-    public Paciente to(PacienteDTO dto) {
-        Paciente obj = new Paciente();
-        obj.setId(dto.getId());
-        obj.setNome(dto.getNome());
-        obj.setCpf(dto.getCpf());
-        obj.setDataNascimento(dto.getDataNascimento());
-        obj.setEmail(dto.getEmail());
-        obj.setTelefone(dto.getTelefone());
-        obj.setCelular(dto.getCelular());
-        obj.setPaisOrigem(dto.getPaisOrigem());
-        obj.setRg(dto.getRg());
-        obj.setGenero(dto.getGenero());
-        obj.getEndereco().setCep(dto.getEndereco().getCep());
-        obj.getEndereco().setLogradouro(dto.getEndereco().getLogradouro());
-        obj.getEndereco().setNumero(dto.getEndereco().getNumero());
-        obj.getEndereco().setBairro(dto.getEndereco().getBairro());
-        obj.getEndereco().setCidade(dto.getEndereco().getCidade());
-        obj.getEndereco().setEstado(dto.getEndereco().getEstado());
-        return obj;
-    }
-
-    public PacienteDTO to(Paciente obj) {
-        PacienteDTO dto = new PacienteDTO();
-        dto.setId(obj.getId());
-        dto.setNome(obj.getNome());
-        dto.setCpf(obj.getCpf());
-        dto.setEmail(obj.getEmail());
-        dto.setTelefone(obj.getTelefone());
-        dto.setCelular(obj.getCelular());
-        dto.setPaisOrigem(obj.getPaisOrigem());
-        dto.setRg(obj.getRg());
-        dto.setDataNascimento(obj.getDataNascimento());
-        dto.setGenero(obj.getGenero());
-        dto.getEndereco().setCep(obj.getEndereco().getCep());
-        dto.getEndereco().setLogradouro(obj.getEndereco().getLogradouro());
-        dto.getEndereco().setNumero(obj.getEndereco().getNumero());
-        dto.getEndereco().setBairro(obj.getEndereco().getBairro());
-        dto.getEndereco().setCidade(obj.getEndereco().getCidade());
-        dto.getEndereco().setEstado(obj.getEndereco().getEstado());
-        return dto;
     }
 
 }

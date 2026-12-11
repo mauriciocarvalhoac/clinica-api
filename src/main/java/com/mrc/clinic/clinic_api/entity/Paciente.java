@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Setter
 @Entity
 @Table(name = "tb_paciente")
-public class Paciente implements Serializable {
+public class Paciente extends AbstractEntity implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -37,12 +37,16 @@ public class Paciente implements Serializable {
     @Column(length = 3)
     private String paisOrigem;
 
+    private LocalDate validadeCarteirinha;
+    private String numeroCarteirinha;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "convenio_id")
+    private Convenio convenio;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "plano_id")
+    private Plano plano;
+
     @Embedded
     private Endereco endereco;
 
-    public Endereco getEndereco() {
-        if (endereco == null)
-            endereco = new Endereco();
-        return endereco;
-    }
 }
