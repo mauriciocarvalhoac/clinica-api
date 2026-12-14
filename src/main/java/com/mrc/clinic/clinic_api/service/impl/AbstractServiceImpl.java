@@ -262,7 +262,6 @@ public class AbstractServiceImpl {
                 medesp.getEspecialidade().setDescricao(medEspDTO.getEspecialidade().getDescricao());
                 medesp.getEspecialidade().setCbo(medEspDTO.getEspecialidade().getCbo());
                 medesp.getEspecialidade().setTiss(medEspDTO.getEspecialidade().getTiss());
-                medesp.getEspecialidade().setRqe(medEspDTO.getEspecialidade().getRqe());
                 medesp.setPrincipal(medEspDTO.getPrincipal());
                 medesp.setSituacao(medEspDTO.getSituacao());
 
@@ -365,6 +364,17 @@ public class AbstractServiceImpl {
             BeanUtils.copyProperties(dto.getPaciente(), paciente);
             obj.setPaciente(paciente);
         }
+        if (dto.getConvenio() != null) {
+            Convenio convenio = new Convenio();
+            BeanUtils.copyProperties(dto.getConvenio(), convenio);
+            obj.setConvenio(convenio);
+        }
+
+        if (dto.getPlano() != null) {
+            Plano plano = new Plano();
+            BeanUtils.copyProperties(dto.getPlano(), plano);
+            obj.setPlano(plano);
+        }
 
         return obj;
     }
@@ -373,6 +383,7 @@ public class AbstractServiceImpl {
         AgendamentoDTO dto = new AgendamentoDTO();
         dto.setId(obj.getId());
         dto.setFormaPagamento(obj.getFormaPagamento());
+
 
         return dto;
     }

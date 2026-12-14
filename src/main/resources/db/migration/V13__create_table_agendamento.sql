@@ -7,5 +7,9 @@ CREATE TABLE tb_agendamento (
     updated_at timestamp default now(),
 
     paciente_id bigint not null,
+    convenio_id bigint not null,
+    plano_id bigint not null,
     foreign key (paciente_id) references tb_paciente(id),
+    foreign key (convenio_id) references tb_convenio(id),
+    foreign key (plano_id) references tb_plano(id)
 );

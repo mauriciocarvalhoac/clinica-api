@@ -17,4 +17,6 @@ public class AgendamentoDTO implements Serializable {
     @Enumerated(EnumType.STRING)
     private EnumFormaPagamento formaPagamento;
     private BigDecimal valorConsulta;
+    private ConvenioDTO convenio;
+    private PlanoDTO plano;
 }

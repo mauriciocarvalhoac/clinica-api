@@ -27,5 +27,11 @@ public class Agendamento implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "paciente_id")
     private Paciente paciente;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "convenio_id")
+    private Convenio convenio;
+    @JoinColumn(name = "plano_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Plano plano;
 
 }

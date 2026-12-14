@@ -4,5 +4,8 @@ CREATE TABLE tb_especialidade (
     cbo varchar(20),
     tiss varchar(20),
     situacao boolean default 'A',
-    data_criacao timestamp default now()
+
+    created_at timestamp default current_timestamp,
+    updated_at timestamp default current_timestamp,
 );
+
