@@ -20,4 +20,6 @@ public interface EspecialidadeService {
     List<EspecialidadeDTO> filterBy(String descricao, String situacao);
 
     @Nullable List<EspecialidadeDTO> listAllAtivas();
+
+    @Nullable EspecialidadeDTO buscarEspecialidadeAndMedicos(Long id);
 }

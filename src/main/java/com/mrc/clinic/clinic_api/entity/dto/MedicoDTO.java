@@ -28,5 +28,7 @@ public class MedicoDTO {
     private EnumSituacaoFormacaoEducacional situacaoMestrado;
     private EnumSituacaoFormacaoEducacional situacaoDoutorado;
 
+    private FuncionarioDTO funcionario;
+
     private List<MedicoEspecialidadeDTO> medicoEspecialidades = new ArrayList<>();
 }

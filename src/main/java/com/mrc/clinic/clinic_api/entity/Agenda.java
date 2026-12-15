@@ -25,16 +25,19 @@ public class Agenda implements Serializable {
     @Column(length = 150, nullable = false)
     private String descricao;
     private LocalTime duracao;
+    private String sala;
+
+    private Boolean modalidadeParticular;
+    private BigDecimal valorConsultaParticular;
+
+    private Boolean modalidadeConvenio;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "funcionario_id", nullable = false)
     private Funcionario funcionario;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "especialidade_id", nullable = false)
     private Especialidade especialidade;
-    private String sala;
-    private Boolean modalidadeParticular;
-    private BigDecimal valorConsultaParticular;
-    private Boolean modalidadeConvenio;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "tb_agenda_convenio",

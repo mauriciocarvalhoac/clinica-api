@@ -25,4 +25,15 @@ public interface AgendaRepository extends JpaRepository<Agenda, Long> {
             "LEFT JOIN FETCH a.funcionario f " +
             "LEFT JOIN FETCH a.atendimentos at")
     List<Agenda> listAll();
+
+    @Query("""
+            select DISTINCT a
+            from Agenda a
+            LEFT JOIN a.especialidade e
+            LEFT JOIN fetch a.funcionario fu
+            LEFT JOIN fetch fu.medico me
+            left join a.atendimentos at
+            where e.id = :id
+            """)
+    List<Agenda> findAgendasByEspecialidadeId(@Param("id") Long id);
 }

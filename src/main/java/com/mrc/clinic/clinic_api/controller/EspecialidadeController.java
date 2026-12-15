@@ -50,5 +50,10 @@ public class EspecialidadeController {
     public ResponseEntity<List<EspecialidadeDTO>> listAllAtivas() {
         return ResponseEntity.ok(service.listAllAtivas());
     }
+
+    @GetMapping("/{id}/medicos")
+    public ResponseEntity<EspecialidadeDTO> buscarEspecialidadeAndMedicos(@PathVariable Long id) {
+        return ResponseEntity.ok(service.buscarEspecialidadeAndMedicos(id));
+    }
 }
 

@@ -1,6 +1,8 @@
 package com.mrc.clinic.clinic_api.entity.dto;
 
 import com.mrc.clinic.clinic_api.entity.enums.EnumFormaPagamento;
+import com.mrc.clinic.clinic_api.entity.enums.EnumModoAtendimento;
+import com.mrc.clinic.clinic_api.entity.enums.EnumTipoAtendimento;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.Getter;
@@ -8,6 +10,7 @@ import lombok.Setter;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -19,4 +22,9 @@ public class AgendamentoDTO implements Serializable {
     private BigDecimal valorConsulta;
     private ConvenioDTO convenio;
     private PlanoDTO plano;
+    private EspecialidadeDTO especialidade;
+    private LocalDate dataAtendimento;
+    private EnumModoAtendimento modoAtendimento;
+    private EnumTipoAtendimento tipoAtendimento;
+
 }

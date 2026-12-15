@@ -27,6 +27,6 @@ public class Especialidade extends AbstractEntity implements Serializable {
     @Enumerated(value = EnumType.STRING)
     private EnumSituacao situacao;
 
-    @OneToMany(mappedBy = "especialidade")
+    @OneToMany(mappedBy = "especialidade", fetch = FetchType.LAZY)
     private List<MedicoEspecialidade> medicoEspecialidades = new ArrayList<>();
 }

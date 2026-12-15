@@ -40,6 +40,9 @@ public class Medico implements Serializable {
     @Column(name = "situacao_doutorado", length = 1)
     private EnumSituacaoFormacaoEducacional situacaoDoutorado;
 
+    @OneToOne(mappedBy = "medico", fetch = FetchType.LAZY)
+    private Funcionario funcionario;
+
     @OneToMany(mappedBy = "medico", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MedicoEspecialidade> medicoEspecialidades = new ArrayList<>();
 

@@ -11,3 +11,6 @@ CREATE TABLE tb_medico (
     situacao_doutorado char(1) default 'N',
     instituicao_doutorado varchar(100)
 );
+
+ALTER TABLE tb_medico ADD COLUMN funcionario_id bigint;
+ALTER TABLE tb_medico ADD FOREIGN KEY (funcionario_id) REFERENCES tb_funcionario(id);

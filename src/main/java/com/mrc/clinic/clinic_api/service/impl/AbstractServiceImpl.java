@@ -173,13 +173,23 @@ public class AbstractServiceImpl {
         AgendaDTO agendaDTO = new AgendaDTO();
         BeanUtils.copyProperties(obj, agendaDTO);
 
-        FuncionarioDTO funcinarioDTO = new FuncionarioDTO();
-        BeanUtils.copyProperties(obj.getFuncionario(), funcinarioDTO);
-        agendaDTO.setFuncionario(funcinarioDTO);
+        if (obj.getFuncionario() != null) {
+            FuncionarioDTO funcinarioDTO = new FuncionarioDTO();
+            BeanUtils.copyProperties(obj.getFuncionario(), funcinarioDTO);
+            agendaDTO.setFuncionario(funcinarioDTO);
 
-        EspecialidadeDTO especialidadeDTO = new EspecialidadeDTO();
-        BeanUtils.copyProperties(obj.getEspecialidade(), especialidadeDTO);
-        agendaDTO.setEspecialidade(especialidadeDTO);
+            if (obj.getFuncionario().getMedico() != null) {
+                MedicoDTO medicoDTO = new MedicoDTO();
+                BeanUtils.copyProperties(obj.getFuncionario().getMedico(), medicoDTO);
+                agendaDTO.getFuncionario().setMedico(medicoDTO);
+            }
+        }
+
+        if (obj.getEspecialidade() != null) {
+            EspecialidadeDTO especialidadeDTO = new EspecialidadeDTO();
+            BeanUtils.copyProperties(obj.getEspecialidade(), especialidadeDTO);
+            agendaDTO.setEspecialidade(especialidadeDTO);
+        }
 
         if (agendaDTO.getAtendimentos() == null) {
             agendaDTO.setAtendimentos(new ArrayList<>());
@@ -214,6 +224,27 @@ public class AbstractServiceImpl {
     public EspecialidadeDTO to(Especialidade obj) {
         EspecialidadeDTO dto = new EspecialidadeDTO();
         BeanUtils.copyProperties(obj, dto);
+
+        if (obj.getMedicoEspecialidades() != null) {
+            for (MedicoEspecialidade medesp : obj.getMedicoEspecialidades()) {
+                MedicoEspecialidadeDTO dtoMedEsp = new MedicoEspecialidadeDTO();
+                BeanUtils.copyProperties(medesp, dtoMedEsp);
+
+                if (medesp.getMedico() != null) {
+                    MedicoDTO dtoMed = new MedicoDTO();
+                    BeanUtils.copyProperties(medesp.getMedico(), dtoMed);
+                    dtoMedEsp.setMedico(dtoMed);
+
+                    if (medesp.getMedico().getFuncionario() != null) {
+                        FuncionarioDTO dtoFun = new FuncionarioDTO();
+                        BeanUtils.copyProperties(medesp.getMedico().getFuncionario(), dtoFun);
+                        dtoMedEsp.getMedico().setFuncionario(dtoFun);
+                    }
+                }
+
+                dto.getMedicoEspecialidades().add(dtoMedEsp);
+            }
+        }
         return dto;
     }
 
@@ -376,6 +407,11 @@ public class AbstractServiceImpl {
             obj.setPlano(plano);
         }
 
+        if (dto.getEspecialidade() != null) {
+            Especialidade especialidade = new Especialidade();
+            BeanUtils.copyProperties(dto.getEspecialidade(), especialidade);
+            obj.setEspecialidade(especialidade);
+        }
         return obj;
     }
 

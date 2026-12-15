@@ -93,4 +93,10 @@ public class EspecialidadeServiceImpl extends AbstractServiceImpl implements Esp
                 .map(this::to).collect(Collectors.toList());
     }
 
+    @Override
+    public @Nullable EspecialidadeDTO buscarEspecialidadeAndMedicos(Long id) {
+        return repository.buscarEspecialidadeAndMedicos(id)
+                .map(this::to).orElseThrow(() -> new ObjectNotFoundException("Não existe especialidade com medicos cadastrados."));
+    }
+
 }

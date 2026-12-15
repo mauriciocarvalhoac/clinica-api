@@ -9,6 +9,7 @@ import com.mrc.clinic.clinic_api.repository.AgendaRepository;
 import com.mrc.clinic.clinic_api.repository.ConveinoRepository;
 import com.mrc.clinic.clinic_api.service.AgendaService;
 import com.mrc.clinic.clinic_api.util.MsgUtil;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -68,6 +69,11 @@ public class AgendaServiceImpl extends AbstractServiceImpl implements AgendaServ
         to(dto, agenda, new HashSet(convenios));
 
         return to(repo.save(agenda));
+    }
+
+    @Override
+    public @Nullable List<AgendaDTO> findAgendasByEspecialidadeId(Long id) {
+        return repo.findAgendasByEspecialidadeId(id).stream().map(this::to).toList();
     }
 
     private AgendaDTO tofindAgenda(Agenda agenda) {

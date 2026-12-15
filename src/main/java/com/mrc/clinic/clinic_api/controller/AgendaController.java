@@ -47,5 +47,11 @@ public class AgendaController {
     public ResponseEntity<AgendaDTO> update(@PathVariable Long id, @Valid @RequestBody AgendaDTO dto) {
         return ResponseEntity.ok(service.update(id, dto));
     }
+
+
+    @GetMapping("/{id}/especialidade")
+    public ResponseEntity<List<AgendaDTO>> findAgendasByEspecialidadeId(@PathVariable Long id) {
+        return ResponseEntity.ok(service.findAgendasByEspecialidadeId(id));
+    }
 }
 
