@@ -1,6 +1,7 @@
 package com.mrc.clinic.clinic_api.service;
 
 import com.mrc.clinic.clinic_api.entity.dto.AgendaDTO;
+import com.mrc.clinic.clinic_api.entity.dto.HorarioDTO;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
 
@@ -20,4 +21,6 @@ public interface AgendaService {
     AgendaDTO update(Long id, @Valid AgendaDTO dto);
 
     @Nullable List<AgendaDTO> findAgendasByEspecialidadeId(Long id);
+
+    @Nullable List<HorarioDTO> buscarHorariosByAgendaAndDataAndEspecialidade(Long agendaId, String dataAtendimento, Long especialidadeId);
 }

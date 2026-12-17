@@ -14,6 +14,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -74,6 +77,47 @@ public class AgendaServiceImpl extends AbstractServiceImpl implements AgendaServ
     @Override
     public @Nullable List<AgendaDTO> findAgendasByEspecialidadeId(Long id) {
         return repo.findAgendasByEspecialidadeId(id).stream().map(this::to).toList();
+    }
+
+    @Override
+    public @Nullable List<HorarioDTO> buscarHorariosByAgendaAndDataAndEspecialidade(Long agendaId, String dataAtendimento, Long especialidadeId) {
+        Agenda agenda = repo.findById(agendaId).orElseThrow(() -> new ObjectNotFoundException("Agenda não encontrada"));
+
+        return criarHorarioPorDiaDeAtendimento(agenda, dataAtendimento);
+    }
+
+    private List<HorarioDTO> criarHorarioPorDiaDeAtendimento(Agenda agenda, String dataAtendimento) {
+        List<HorarioDTO> horas = new ArrayList<>();
+
+        var duracao = agenda.getDuracao();
+        for (Atendimento at : agenda.getAtendimentos()) {
+            LocalTime nextHour = at.getHoraIni();
+            DayOfWeek dayOfWeek = LocalDate.parse(dataAtendimento).getDayOfWeek();
+
+            if (at.getDia() == dayOfWeek) {
+                while (nextHour.isBefore(at.getHoraFim())) {
+                    if (horas.isEmpty()) {
+                        horas.add(new HorarioDTO(nextHour, Boolean.TRUE));
+                    } else {
+                        nextHour = nextHour.plusMinutes(duracao.getMinute());
+
+                        boolean isHorarioComercial = (at.getIntervaloIni() == null || at.getIntervaloFim() == null) ||
+                                (!nextHour.isBefore(at.getHoraIni()) && nextHour.isBefore(at.getIntervaloIni()))
+                                || (!nextHour.isBefore(at.getIntervaloFim()) && nextHour.isBefore(at.getHoraFim()));
+
+                        boolean isForaDoIntervalo = (at.getIntervaloIni() == null || at.getIntervaloFim() == null)
+                                || nextHour.isBefore(at.getIntervaloIni())
+                                || !nextHour.isBefore(at.getIntervaloFim());
+
+                        if (isHorarioComercial && isForaDoIntervalo) {
+                            horas.add(new HorarioDTO(nextHour, Boolean.TRUE));
+                            System.out.println("Horario: " + nextHour);
+                        }
+                    }
+                }
+            }
+        }
+        return horas;
     }
 
     private AgendaDTO tofindAgenda(Agenda agenda) {

@@ -13,6 +13,7 @@ import org.hibernate.annotations.Temporal;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -24,9 +25,13 @@ public class Agendamento implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Enumerated(EnumType.STRING)
-    private EnumFormaPagamento formaPagamento;
     private BigDecimal valorConsulta;
+    @Temporal
+    private LocalDate dataAtendimento;
+    @Temporal
+    private LocalTime horaAtendimentoIni;
+    @Temporal
+    private LocalTime horaAtendimentoFim;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "paciente_id")
@@ -40,10 +45,19 @@ public class Agendamento implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "especialidade_id")
     private Especialidade especialidade;
-    @Temporal
-    private LocalDate dataAtendimento;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "agenda_id")
+    private Agenda agenda;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "medico_id")
+    private Medico medico;
+
     @Enumerated(EnumType.STRING)
     private EnumModoAtendimento modoAtendimento;
     @Enumerated(EnumType.STRING)
     private EnumTipoAtendimento tipoAtendimento;
+    @Enumerated(EnumType.STRING)
+    private EnumFormaPagamento formaPagamento;
+
+    private String observacao;
 }

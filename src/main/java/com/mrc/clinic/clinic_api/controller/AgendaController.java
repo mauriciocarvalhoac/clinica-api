@@ -1,6 +1,7 @@
 package com.mrc.clinic.clinic_api.controller;
 
 import com.mrc.clinic.clinic_api.entity.dto.AgendaDTO;
+import com.mrc.clinic.clinic_api.entity.dto.HorarioDTO;
 import com.mrc.clinic.clinic_api.service.AgendaService;
 import jakarta.validation.Valid;
 import jakarta.websocket.server.PathParam;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.text.ParseException;
 import java.util.List;
 
 @RestController
@@ -48,10 +50,18 @@ public class AgendaController {
         return ResponseEntity.ok(service.update(id, dto));
     }
 
-
     @GetMapping("/{id}/especialidade")
     public ResponseEntity<List<AgendaDTO>> findAgendasByEspecialidadeId(@PathVariable Long id) {
         return ResponseEntity.ok(service.findAgendasByEspecialidadeId(id));
+    }
+
+    @GetMapping("/filter-agenda")
+    public ResponseEntity<List<HorarioDTO>> buscarHorariosByAgendaAndDataAndEspecialidade(
+            @PathParam("agenda") Long agenda,
+            @PathParam("data_atendimento") String data_atendimento,
+            @PathParam("especialidade") Long especialidade) throws ParseException {
+
+        return ResponseEntity.ok(service.buscarHorariosByAgendaAndDataAndEspecialidade(agenda, data_atendimento, especialidade));
     }
 }
 

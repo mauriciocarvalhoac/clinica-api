@@ -11,6 +11,7 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -23,8 +24,14 @@ public class AgendamentoDTO implements Serializable {
     private ConvenioDTO convenio;
     private PlanoDTO plano;
     private EspecialidadeDTO especialidade;
+    private AgendaDTO agenda;
+    private MedicoDTO medico;
+
     private LocalDate dataAtendimento;
+    private LocalTime horaAtendimentoIni;
     private EnumModoAtendimento modoAtendimento;
     private EnumTipoAtendimento tipoAtendimento;
+
+    private String observacao;
 
 }

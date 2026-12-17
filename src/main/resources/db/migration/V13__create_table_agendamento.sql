@@ -15,5 +15,10 @@ CREATE TABLE tb_agendamento (
     foreign key (plano_id) references tb_plano(id)
 );
 
-ALTER TABLE tb_agendamento ADD COLUMN especialidade_id bigint;
-ALTER TABLE tb_agendamento ADD FOREIGN KEY (especialidade_id) REFERENCES tb_especialidade(id);
+ALTER TABLE tb_agendamento ADD COLUMN especialidade_id bigint, FOREIGN KEY (especialidade_id) REFERENCES tb_especialidade(id);
+ALTER TABLE tb_agendamento ADD COLUMN agenda_id bigint, FOREIGN KEY (agenda_id) REFERENCES tb_agenda(id);
+ALTER TABLE tb_agendamento ADD COLUMN medico_id bigint, FOREIGN KEY (medico_id) REFERENCES tb_medico(id);
+
+ALTER TABLE tb_agendamento ADD COLUMN observacao text;
+ALTER TABLE tb_agendamento ADD COLUMN horaAtendimentoIni timestamp;
+ALTER TABLE tb_agendamento ADD COLUMN horaAtendimentoFim timestamp;

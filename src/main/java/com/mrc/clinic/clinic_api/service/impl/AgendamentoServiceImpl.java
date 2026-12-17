@@ -1,7 +1,10 @@
 package com.mrc.clinic.clinic_api.service.impl;
 
+import com.mrc.clinic.clinic_api.entity.Agenda;
 import com.mrc.clinic.clinic_api.entity.Agendamento;
 import com.mrc.clinic.clinic_api.entity.dto.AgendamentoDTO;
+import com.mrc.clinic.clinic_api.exceptionConfig.exceptions.ObjectNotFoundException;
+import com.mrc.clinic.clinic_api.repository.AgendaRepository;
 import com.mrc.clinic.clinic_api.repository.AgendamentoRepository;
 import com.mrc.clinic.clinic_api.service.AgendamentoService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,11 +16,18 @@ public class AgendamentoServiceImpl extends AbstractServiceImpl implements Agend
 
     @Autowired
     private AgendamentoRepository repo;
+    @Autowired
+    private AgendaRepository repoAgenda;
 
     @Transactional
     @Override
     public AgendamentoDTO save(AgendamentoDTO dto) {
-        Agendamento saved = repo.save(to(dto));
+        Agenda agenda = repoAgenda.findById(dto.getAgenda().getId()).orElseThrow(() -> new ObjectNotFoundException("Agenda não encontrada"));
+
+        Agendamento entity = to(dto);
+        entity.setHoraAtendimentoFim(entity.getHoraAtendimentoIni().plusMinutes(agenda.getDuracao().getMinute()));
+        entity.setMedico(agenda.getFuncionario().getMedico());
+        Agendamento saved = repo.save(entity);
         return to(saved);
     }
 

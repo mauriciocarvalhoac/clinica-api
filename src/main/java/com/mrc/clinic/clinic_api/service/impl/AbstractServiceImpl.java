@@ -412,6 +412,18 @@ public class AbstractServiceImpl {
             BeanUtils.copyProperties(dto.getEspecialidade(), especialidade);
             obj.setEspecialidade(especialidade);
         }
+
+        if (dto.getAgenda() != null) {
+            Agenda agenda = new Agenda();
+            BeanUtils.copyProperties(dto.getAgenda(), agenda);
+            obj.setAgenda(agenda);
+        }
+
+        if (dto.getMedico() != null) {
+            Medico medico = new Medico();
+            BeanUtils.copyProperties(dto.getMedico(), medico);
+            obj.setMedico(medico);
+        }
         return obj;
     }
 

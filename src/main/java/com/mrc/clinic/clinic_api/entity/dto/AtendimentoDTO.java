@@ -1,12 +1,12 @@
 package com.mrc.clinic.clinic_api.entity.dto;
 
-import com.mrc.clinic.clinic_api.entity.enums.EnumDia;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.time.DayOfWeek;
 import java.time.LocalTime;
 
 @Getter
@@ -14,7 +14,7 @@ import java.time.LocalTime;
 public class AtendimentoDTO implements Serializable {
     private Long id;
     @Enumerated(EnumType.STRING)
-    private EnumDia dia;
+    private DayOfWeek dia;
     private LocalTime horaIni;
     private LocalTime intervaloIni;
     private LocalTime intervaloFim;
