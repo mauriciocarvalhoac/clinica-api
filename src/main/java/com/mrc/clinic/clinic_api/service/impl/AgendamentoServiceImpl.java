@@ -7,9 +7,12 @@ import com.mrc.clinic.clinic_api.exceptionConfig.exceptions.ObjectNotFoundExcept
 import com.mrc.clinic.clinic_api.repository.AgendaRepository;
 import com.mrc.clinic.clinic_api.repository.AgendamentoRepository;
 import com.mrc.clinic.clinic_api.service.AgendamentoService;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class AgendamentoServiceImpl extends AbstractServiceImpl implements AgendamentoService {
@@ -30,5 +33,11 @@ public class AgendamentoServiceImpl extends AbstractServiceImpl implements Agend
         Agendamento saved = repo.save(entity);
         return to(saved);
     }
+
+    @Override
+    public @Nullable List<AgendamentoDTO> listAll() {
+        return repo.findAll().stream().map(this::to).toList();
+    }
+
 
 }

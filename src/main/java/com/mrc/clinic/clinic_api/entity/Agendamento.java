@@ -2,6 +2,7 @@ package com.mrc.clinic.clinic_api.entity;
 
 import com.mrc.clinic.clinic_api.entity.enums.EnumFormaPagamento;
 import com.mrc.clinic.clinic_api.entity.enums.EnumModoAtendimento;
+import com.mrc.clinic.clinic_api.entity.enums.EnumSituacaoAgendamento;
 import com.mrc.clinic.clinic_api.entity.enums.EnumTipoAtendimento;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -32,6 +33,14 @@ public class Agendamento implements Serializable {
     private LocalTime horaAtendimentoIni;
     @Temporal
     private LocalTime horaAtendimentoFim;
+    @Enumerated(EnumType.STRING)
+    private EnumSituacaoAgendamento situacaoAgendamento;
+    @Enumerated(EnumType.STRING)
+    private EnumModoAtendimento modoAtendimento;
+    @Enumerated(EnumType.STRING)
+    private EnumTipoAtendimento tipoAtendimento;
+    @Enumerated(EnumType.STRING)
+    private EnumFormaPagamento formaPagamento;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "paciente_id")
@@ -51,13 +60,6 @@ public class Agendamento implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "medico_id")
     private Medico medico;
-
-    @Enumerated(EnumType.STRING)
-    private EnumModoAtendimento modoAtendimento;
-    @Enumerated(EnumType.STRING)
-    private EnumTipoAtendimento tipoAtendimento;
-    @Enumerated(EnumType.STRING)
-    private EnumFormaPagamento formaPagamento;
 
     private String observacao;
 }

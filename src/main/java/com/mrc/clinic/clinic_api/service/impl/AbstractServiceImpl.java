@@ -429,10 +429,13 @@ public class AbstractServiceImpl {
 
     public AgendamentoDTO to(Agendamento obj) {
         AgendamentoDTO dto = new AgendamentoDTO();
-        dto.setId(obj.getId());
-        dto.setFormaPagamento(obj.getFormaPagamento());
+        BeanUtils.copyProperties(obj, dto);
 
-
+        if (obj.getPaciente() != null) {
+            PacienteDTO pacienteDTO = new PacienteDTO();
+            BeanUtils.copyProperties(obj.getPaciente(), pacienteDTO);
+            dto.setPaciente(pacienteDTO);
+        }
         return dto;
     }
 }
