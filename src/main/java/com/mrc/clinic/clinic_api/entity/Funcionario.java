@@ -39,8 +39,9 @@ public class Funcionario implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(name = "funcao", length = 3)
     private EnumCargo funcao;
-    @Column(name = "departamento", length = 100)
-    private String departamento;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "departamento_id")
+    private Departamento departamento;
     @Column(name = "matricula", length = 20)
     private String matricula;
 

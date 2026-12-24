@@ -341,7 +341,13 @@ public class AbstractServiceImpl {
         Funcionario funcionario = new Funcionario();
         BeanUtils.copyProperties(dto, funcionario);
 
-        if (funcionario.getEndereco() != null) {
+        if (dto.getDepartamento() != null) {
+            Departamento departamento = new Departamento();
+            BeanUtils.copyProperties(dto.getDepartamento(), departamento);
+            funcionario.setDepartamento(departamento);
+        }
+
+        if (dto.getEndereco() != null) {
             Endereco endereco = new Endereco();
             BeanUtils.copyProperties(dto.getEndereco(), endereco);
             funcionario.setEndereco(endereco);

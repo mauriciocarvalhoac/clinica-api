@@ -2,6 +2,7 @@ package com.mrc.clinic.clinic_api.entity.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mrc.clinic.clinic_api.entity.Departamento;
 import com.mrc.clinic.clinic_api.entity.EnumCargo;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.EnumType;
@@ -52,7 +53,7 @@ public class FuncionarioDTO {
     @Enumerated(EnumType.STRING)
     @NotNull(message = "O campo Função é obrigatório.")
     private EnumCargo funcao;
-    private String departamento;
+    private Departamento departamento;
     @Size(max = 20, message = "O valor maximo do campo Matrícula é 20 caracteres.")
     private String matricula;
     @Temporal
