@@ -444,4 +444,16 @@ public class AbstractServiceImpl {
         }
         return dto;
     }
+
+    public CargoDTO to(Cargo obj) {
+        CargoDTO dto = new CargoDTO();
+        BeanUtils.copyProperties(obj, dto);
+        return dto;
+    }
+
+    public Cargo to(CargoDTO dto) {
+        Cargo obj = new Cargo();
+        BeanUtils.copyProperties(dto, obj);
+        return obj;
+    }
 }
