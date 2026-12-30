@@ -149,7 +149,7 @@ public class FuncionarioServiceImpl extends AbstractServiceImpl implements Funci
         dto.setCpf(obj.getCpf());
         dto.setEmailCorporativo(obj.getEmailCorporativo());
         dto.setDepartamento(obj.getDepartamento());
-        dto.setFuncao(obj.getFuncao());
+
         dto.setMatricula(obj.getMatricula());
         dto.setDataAdmissao(obj.getDataAdmissao());
 

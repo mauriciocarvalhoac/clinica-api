@@ -18,7 +18,7 @@ public interface FuncionarioRepository extends JpaRepository<Funcionario, Long> 
     @Query("SELECT f FROM Funcionario f")
     List<Funcionario> listAll();
 
-    @Query("select new com.mrc.clinic.clinic_api.entity.rec.FuncionarioRec(f.id, f.nome, f.cpf, f.email, f.funcao) from Funcionario f")
+    @Query("select new com.mrc.clinic.clinic_api.entity.rec.FuncionarioRec(f.id, f.nome, f.cpf, f.email, f.cargo) from Funcionario f")
     List<FuncionarioRec> list();
 
     List<Funcionario> findByNomeAndCpf(String nome, String cpf);

@@ -260,7 +260,6 @@ public class AbstractServiceImpl {
         obj.setGenero(dto.getGenero());
         obj.setRg(dto.getRg());
 
-        obj.setFuncao(dto.getFuncao());
         obj.setMatricula(dto.getMatricula());
         obj.setDepartamento(dto.getDepartamento());
 
@@ -272,6 +271,12 @@ public class AbstractServiceImpl {
         obj.getEndereco().setCidade(dto.getEndereco().getCidade());
         obj.getEndereco().setEstado(dto.getEndereco().getEstado());
         obj.setMedico(new Medico());
+
+        if (dto.getCargo() != null) {
+            Cargo cargo = new Cargo();
+            cargo.setId(dto.getCargo().getId());
+            obj.setCargo(cargo);
+        }
 
         if (dto.getMedico() != null) {
             obj.setMedico(new Medico());

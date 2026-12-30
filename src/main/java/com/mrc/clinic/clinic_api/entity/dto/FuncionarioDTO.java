@@ -2,11 +2,9 @@ package com.mrc.clinic.clinic_api.entity.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mrc.clinic.clinic_api.entity.Cargo;
 import com.mrc.clinic.clinic_api.entity.Departamento;
-import com.mrc.clinic.clinic_api.entity.EnumCargo;
 import jakarta.persistence.Embedded;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -50,9 +48,7 @@ public class FuncionarioDTO {
     private String genero;
     private String paisOrigem;
 
-    @Enumerated(EnumType.STRING)
-    @NotNull(message = "O campo Função é obrigatório.")
-    private EnumCargo funcao;
+    private Cargo cargo;
     private Departamento departamento;
     @Size(max = 20, message = "O valor maximo do campo Matrícula é 20 caracteres.")
     private String matricula;
