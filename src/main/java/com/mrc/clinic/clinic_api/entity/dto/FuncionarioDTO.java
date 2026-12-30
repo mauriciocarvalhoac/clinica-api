@@ -2,8 +2,6 @@ package com.mrc.clinic.clinic_api.entity.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.mrc.clinic.clinic_api.entity.Cargo;
-import com.mrc.clinic.clinic_api.entity.Departamento;
 import jakarta.persistence.Embedded;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
@@ -48,8 +46,8 @@ public class FuncionarioDTO {
     private String genero;
     private String paisOrigem;
 
-    private Cargo cargo;
-    private Departamento departamento;
+    private CargoDTO cargo;
+    private DepartamentoDTO departamento;
     @Size(max = 20, message = "O valor maximo do campo Matrícula é 20 caracteres.")
     private String matricula;
     @Temporal

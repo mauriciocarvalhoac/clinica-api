@@ -9,6 +9,7 @@ import com.mrc.clinic.clinic_api.exceptionConfig.exceptions.ObjectExistingExcept
 import com.mrc.clinic.clinic_api.exceptionConfig.exceptions.ObjectNotFoundException;
 import com.mrc.clinic.clinic_api.repository.FuncionarioRepository;
 import com.mrc.clinic.clinic_api.service.FuncionarioService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
@@ -99,6 +100,7 @@ public class FuncionarioServiceImpl extends AbstractServiceImpl implements Funci
 
         dto.setId(id);
         to(dto, obj);
+        repository.save(obj);
 
         return to(obj);
     }
@@ -148,7 +150,12 @@ public class FuncionarioServiceImpl extends AbstractServiceImpl implements Funci
         dto.setNome(obj.getNome());
         dto.setCpf(obj.getCpf());
         dto.setEmailCorporativo(obj.getEmailCorporativo());
-        dto.setDepartamento(obj.getDepartamento());
+
+        if (obj.getDepartamento() != null) {
+            DepartamentoDTO departamento = new DepartamentoDTO();
+            BeanUtils.copyProperties(obj.getDepartamento(), departamento);
+            dto.setDepartamento(departamento);
+        }
 
         dto.setMatricula(obj.getMatricula());
         dto.setDataAdmissao(obj.getDataAdmissao());

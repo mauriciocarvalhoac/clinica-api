@@ -249,19 +249,7 @@ public class AbstractServiceImpl {
     }
 
     public void to(FuncionarioDTO dto, Funcionario obj) {
-        obj.setId(dto.getId());
-        obj.setNome(dto.getNome());
-        obj.setCpf(dto.getCpf());
-        obj.setEmail(dto.getEmail());
-        obj.setTelefone(dto.getTelefone());
-        obj.setCelular(dto.getCelular());
-        obj.setPaisOrigem(dto.getPaisOrigem());
-        obj.setDataNascimento(dto.getDataNascimento());
-        obj.setGenero(dto.getGenero());
-        obj.setRg(dto.getRg());
-
-        obj.setMatricula(dto.getMatricula());
-        obj.setDepartamento(dto.getDepartamento());
+        BeanUtils.copyProperties(dto, obj);
 
         obj.setEndereco((obj.getEndereco() != null ? obj.getEndereco() : new Endereco()));
         obj.getEndereco().setCep(dto.getEndereco().getCep());
@@ -270,11 +258,17 @@ public class AbstractServiceImpl {
         obj.getEndereco().setBairro(dto.getEndereco().getBairro());
         obj.getEndereco().setCidade(dto.getEndereco().getCidade());
         obj.getEndereco().setEstado(dto.getEndereco().getEstado());
-        obj.setMedico(new Medico());
+
+
+        if (dto.getDepartamento() != null) {
+            Departamento departamento = new Departamento();
+            BeanUtils.copyProperties(dto.getDepartamento(), departamento);
+            obj.setDepartamento(departamento);
+        }
 
         if (dto.getCargo() != null) {
             Cargo cargo = new Cargo();
-            cargo.setId(dto.getCargo().getId());
+            BeanUtils.copyProperties(dto.getCargo(), cargo);
             obj.setCargo(cargo);
         }
 
@@ -321,8 +315,17 @@ public class AbstractServiceImpl {
             BeanUtils.copyProperties(obj.getEndereco(), enderecoDTO);
             dto.setEndereco(enderecoDTO);
         }
+        if (obj.getDepartamento() != null) {
+            DepartamentoDTO departamentoDTO = new DepartamentoDTO();
+            BeanUtils.copyProperties(obj.getDepartamento(), departamentoDTO);
+            dto.setDepartamento(departamentoDTO);
+        }
+        if (obj.getCargo() != null) {
+            CargoDTO cargoDTO = new CargoDTO();
+            BeanUtils.copyProperties(obj.getCargo(), cargoDTO);
+            dto.setCargo(cargoDTO);
+        }
         if (obj.getMedico() != null) {
-
             MedicoDTO medicoDTO = new MedicoDTO();
             BeanUtils.copyProperties(obj.getMedico(), medicoDTO);
             dto.setMedico(medicoDTO);
@@ -351,7 +354,11 @@ public class AbstractServiceImpl {
             BeanUtils.copyProperties(dto.getDepartamento(), departamento);
             funcionario.setDepartamento(departamento);
         }
-
+        if (dto.getCargo() != null) {
+            Cargo cargo = new Cargo();
+            BeanUtils.copyProperties(dto.getCargo(), cargo);
+            funcionario.setCargo(cargo);
+        }
         if (dto.getEndereco() != null) {
             Endereco endereco = new Endereco();
             BeanUtils.copyProperties(dto.getEndereco(), endereco);
