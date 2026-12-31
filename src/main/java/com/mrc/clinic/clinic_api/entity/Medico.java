@@ -18,7 +18,7 @@ public class Medico implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "crm", length = 11, nullable = false, unique = true)
+    @Column(name = "crm", length = 11, nullable = false)
     private String crm;
     @Column(name = "crm_estado", length = 2)
     private String crmEstado;

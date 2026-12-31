@@ -298,6 +298,8 @@ public class AbstractServiceImpl {
                 medesp.setMedico(obj.getMedico());
                 obj.getMedico().getMedicoEspecialidades().add(medesp);
             }
+        } else {
+            obj.setMedico(null);
         }
     }
 
